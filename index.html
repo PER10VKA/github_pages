@@ -1,12 +1,245 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя веб-страница</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Павел Бучуков — Администратор Linux систем</title>
+<meta name="description" content="Личный сайт Павла Бучукова: администрирование Linux, автоматизация, диагностика, кластеры OpenSearch.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  :root { --bg:#0f1419; --card:#1a222c; --text:#e6edf3; --muted:#9aa7b4; --accent:#3ddc97; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .container { max-width:1000px; margin:0 auto; padding:0 20px; }
+  section { padding:80px 0 40px; }
+  h1 { font-size:2.4rem; line-height:1.2; }
+  h2 { font-size:1.8rem; margin-bottom:20px; color:var(--accent); }
+
+  nav { position:fixed; top:0; left:0; right:0; background:rgba(15,20,25,.95); border-bottom:1px solid #26313d; z-index:10; }
+  nav .container { display:flex; justify-content:space-between; align-items:center; height:56px; }
+  nav .logo { font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px; }
+  nav ul { list-style:none; display:flex; gap:20px; }
+
+  .hero { padding-top:120px; }
+  .hero-grid { display:grid; grid-template-columns:1fr 280px; gap:40px; align-items:center; }
+  .hero p { color:var(--muted); margin:16px 0 24px; font-size:1.1rem; }
+  .btn { display:inline-block; background:var(--accent); color:#06281a; padding:12px 24px; border-radius:8px; font-weight:600; border:none; cursor:pointer; font-size:1rem; }
+  .btn:hover { text-decoration:none; opacity:.9; }
+  .photo { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; border:3px solid var(--accent); }
+
+  .skills { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+  .skill { background:var(--card); padding:20px; border-radius:12px; }
+  .skill h3 { margin-bottom:8px; }
+  .skill p { color:var(--muted); font-size:.95rem; }
+
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .gallery figure { background:var(--card); border-radius:12px; overflow:hidden; cursor:zoom-in; }
+  .gallery img { width:100%; height:200px; object-fit:contain; background:#fff; display:block; transition:transform .25s; }
+  .gallery figure:hover img { transform:scale(1.04); }
+  .gallery figcaption { padding:12px; color:var(--muted); font-size:.9rem; }
+
+  .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; flex-direction:column; gap:12px; z-index:100; padding:20px; cursor:zoom-out; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:95vw; max-height:85vh; object-fit:contain; border-radius:8px; background:#fff; }
+  .lightbox p { color:var(--muted); }
+
+  form { display:grid; gap:14px; max-width:520px; }
+  label { display:grid; gap:6px; color:var(--muted); font-size:.95rem; }
+  input, textarea { background:var(--card); border:1px solid #2c3947; border-radius:8px; padding:12px; color:var(--text); font:inherit; }
+  input:focus, textarea:focus { outline:2px solid var(--accent); }
+  #form-msg { margin-top:14px; min-height:1.5em; }
+  .error { color:#ff6b6b; }
+  .ok { color:var(--accent); }
+
+  footer { margin-top:60px; border-top:1px solid #26313d; padding:30px 0; color:var(--muted); }
+  footer .container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:center; }
+  .socials { display:flex; gap:14px; }
+  .socials a { display:inline-flex; width:40px; height:40px; background:var(--card); border-radius:50%; align-items:center; justify-content:center; }
+  .socials svg { width:20px; height:20px; fill:var(--accent); }
+
+  @media (max-width:760px) {
+    h1 { font-size:1.8rem; }
+    .hero-grid { grid-template-columns:1fr; }
+    .photo { max-width:220px; margin:0 auto; order:-1; }
+    .skills, .gallery { grid-template-columns:1fr; }
+    nav ul { gap:12px; font-size:.9rem; }
+    nav .logo span { display:none; }
+  }
+  @media (min-width:761px) and (max-width:1000px) {
+    .gallery { grid-template-columns:repeat(2,1fr); }
+  }
+</style>
 </head>
 <body>
-    <h1>Привет, мир!</h1>
-    <p>Это моя веб-страница.</p>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="#home">
+      <svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Терминал">
+        <rect x="2" y="4" width="28" height="24" rx="4" fill="none" stroke="#3ddc97" stroke-width="2"/>
+        <path d="M8 12l6 5-6 5" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 22h8" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>П. Бучуков</span>
+    </a>
+    <ul>
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#portfolio">Портфолио</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Павел Бучуков<br>Администратор Linux систем</h1>
+        <p>Автоматизирую рутину, решаю сложные кейсы, когда всё не работает и не понятно, что сломалось.</p>
+        <a class="btn" href="#contacts">Связаться</a>
+      </div>
+      <img class="photo" src="img/photo.jpg" alt="Фото Павла Бучукова">
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>Обо мне</h2>
+      <p>Я системный администратор и инженер по автоматизации. Работаю с Linux каждый день: от настройки серверов и сетевых сервисов до поиска причин редких сбоев, которые проявляются только под нагрузкой. Под моим управлением находится более 30 Linux-репозиториев, а также кластер OpenSearch, в котором важны и скорость поиска, и сохранность данных. Превращаю ручные операции в скрипты и пайплайны, чтобы одну и ту же задачу не приходилось делать дважды.</p>
+      <div class="skills">
+        <div class="skill">
+          <h3>Linux</h3>
+          <p>Администрирование серверов, настройка сервисов, безопасность, производительность.</p>
+        </div>
+        <div class="skill">
+          <h3>Автоматизация</h3>
+          <p>Скрипты, CI/CD, управление конфигурациями.</p>
+        </div>
+        <div class="skill">
+          <h3>Диагностика</h3>
+          <p>Сложные кейсы: анализ логов, трассировка, поиск первопричины.</p>
+        </div>
+        <div class="skill">
+          <h3>Репозитории</h3>
+          <p>Поддержка 30+ Linux-репозиториев: синхронизация, настройка, обновления, устранение уязвимостей.</p>
+        </div>
+        <div class="skill">
+          <h3>OpenSearch</h3>
+          <p>Кластер: шарды, реплики, индексы, мониторинг. Парсинг, фильтрация данных в Vector.</p>
+        </div>
+        <div class="skill">
+          <h3>Мониторинг</h3>
+          <p>Метрики и алерты, чтобы узнавать о проблеме раньше, чем всё упадёт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <h2>Портфолио</h2>
+      <div class="gallery">
+        <figure><img src="img/work1.png" alt="Схема кластера OpenSearch"><figcaption>Кластер OpenSearch</figcaption></figure>
+        <figure><img src="img/work2.png" alt="Список Linux-репозиториев"><figcaption>Linux-репозитории</figcaption></figure>
+        <figure><img src="img/work3.png" alt="Дашборд мониторинга"><figcaption>Мониторинг и алерты</figcaption></figure>
+        <figure><img src="img/work4.png" alt="Пример скрипта автоматизации"><figcaption>Автоматизация</figcaption></figure>
+        <figure><img src="img/work5.png" alt="Разбор диагностического кейса"><figcaption>Диагностика инцидента</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <h2>Контакты</h2>
+      <form id="contact-form" novalidate>
+        <label>Имя
+          <input type="text" id="name" name="name" required>
+        </label>
+        <label>Email
+          <input type="email" id="email" name="email" required>
+        </label>
+        <label>Сообщение
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </label>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+      <p id="form-msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div>
+      <p>&copy; 2026 Павел Бучуков. Сайт создан в 2026 году.</p>
+      <p>
+        <a href="tel:+79991234567">+7 999 123-45-67</a> ·
+        <a href="mailto:example@mail.ru">example@mail.ru</a>
+      </p>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/per10vka" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 23.500 12C23.500 5.700 18.300.5 12 .5z"/></svg>
+      </a>
+      <a href="https://t.me/Paska_x" aria-label="Telegram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21.900 3.600 2.800 10.900c-1.300.5-1.300 1.300-.2 1.600l4.900 1.500 1.900 5.800c.2.600.1.800.7.800.5 0 .7-.2 1-.5l2.400-2.300 4.900 3.600c.9.500 1.500.2 1.800-.8L23 5c.3-1.300-.5-1.900-1.100-1.400zM9 13.500l9.500-6c.4-.3.9-.1.5.2l-7.900 7.100-.3 3.300L9 13.500z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Просмотр изображения">
+  <img id="lightbox-img" src="" alt="">
+  <p id="lightbox-cap"></p>
+</div>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const msg = document.getElementById('form-msg');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const text = document.getElementById('message').value.trim();
+
+    if (!name || !text) {
+      msg.className = 'error';
+      msg.textContent = 'Пожалуйста, заполните имя и сообщение.';
+      return;
+    }
+    if (!email.includes('@')) {
+      msg.className = 'error';
+      msg.textContent = 'В адресе email должен быть символ @.';
+      return;
+    }
+    msg.className = 'ok';
+    msg.textContent = 'Спасибо, что заполнили форму! К большому сожалению её никто никогда не увидит и даже не узнает, что вы её заполняли :)';
+    form.reset();
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-cap');
+
+  document.querySelectorAll('.gallery figure').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      const img = fig.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = fig.querySelector('figcaption').textContent;
+      lb.classList.add('open');
+    });
+  });
+
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lb.classList.remove('open');
+  });
+</script>
 </body>
 </html>
